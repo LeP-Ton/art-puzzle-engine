@@ -1,4 +1,4 @@
-import { access, copyFile, cp, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { access, copyFile, cp, mkdir, mkdtemp, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,7 +110,8 @@ export async function buildPages(output, { previewSource } = {}) {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const invokedFile = process.argv[1] ? await realpath(process.argv[1]).catch(() => null) : null;
+if (invokedFile === fileURLToPath(import.meta.url)) {
   const [, , target, previewSource] = process.argv;
   const output = target ? path.resolve(target) : await mkdtemp(path.join(tmpdir(), 'art-puzzle-pages-'));
   await buildPages(output, { previewSource });
