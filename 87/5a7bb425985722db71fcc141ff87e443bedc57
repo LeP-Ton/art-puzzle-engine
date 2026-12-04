@@ -1,0 +1,19 @@
+apps/qingming-vol-1/public/content.js
+  s_4c15cc95fb1120::t_306ca915f34876 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8-2612031156.54",
+  "base_commit_sha": "875a7bb425985722db71fcc141ff87e443bedc57",
+  "prompts": {},
+  "sessions": {
+    "s_4c15cc95fb1120": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a240e7-aab8-79b3-a35d-0561c029ebf5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "liaopengtaolpt_v <liaopengtaolpt_v@didiglobal.com>"
+    }
+  }
+}
