@@ -1,6 +1,5 @@
 // 曲目由真实素材清单注入；不在控制器中预设尚未制作的歌曲。
-window.createGameAudio = function createGameAudio({ onChange = () => {} } = {}) {
-  const storageKey = 'ruhua-audio-v1';
+window.createGameAudio = function createGameAudio({ storageKey = 'art-puzzle:audio:v1', onChange = () => {} } = {}) {
   const clamp = (value, fallback) => Number.isFinite(Number(value))
     ? Math.max(0, Math.min(1, Number(value))) : fallback;
   const preferences = {

@@ -1,0 +1,9 @@
+{
+  "title": "清明上河图",
+  "edition": "卷一 · 汴京寻物",
+  "gameplay": "画中寻物",
+  "description": "走进虹桥、汴河与城郭，在张择端笔下寻得十四处物件。",
+  "status": "playable",
+  "order": 1,
+  "cover": "assets/gallery-cover.jpg"
+}

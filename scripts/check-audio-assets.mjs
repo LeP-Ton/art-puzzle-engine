@@ -1,11 +1,12 @@
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 
 // 发布时验证落盘成品，防止清单引用缺失、未完成或被替换的音频。
-const root = resolve('dist');
+const root = fileURLToPath(new URL('../apps/qingming-vol-1/public', import.meta.url));
 const scope = { window: {} };
 runInNewContext(readFileSync(resolve(root, 'audio-catalog.js'), 'utf8'), scope);
 const catalog = scope.window.RUHUA_AUDIO_CATALOG;

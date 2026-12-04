@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const destination = path.join(projectRoot, 'dist/assets/audio/sfx');
+const destination = path.join(projectRoot, 'apps/qingming-vol-1/public/assets/audio/sfx');
 const sampleRate = 48000;
 const bitDepth = 24;
 const tau = Math.PI * 2;

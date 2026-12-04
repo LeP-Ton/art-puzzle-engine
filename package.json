@@ -1,0 +1,11 @@
+{
+  "name": "art-puzzle-engine",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/build-pages.mjs",
+    "test": "node --test && node scripts/check-audio-assets.mjs"
+  }
+}

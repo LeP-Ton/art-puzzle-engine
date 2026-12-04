@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 
-const source = await fs.readFile(new URL('../dist/audio.js', import.meta.url), 'utf8');
-const uiSource = await fs.readFile(new URL('../dist/audio-ui.js', import.meta.url), 'utf8');
+const source = await fs.readFile(new URL('../packages/engine/audio.js', import.meta.url), 'utf8');
+const uiSource = await fs.readFile(new URL('../apps/qingming-vol-1/public/audio-ui.js', import.meta.url), 'utf8');
 const catalogue = [
   { id: 'a', title: '曲甲', src: '甲.mp3', chapter: 0 },
   { id: 'b', title: '曲乙', src: '乙.mp3', chapter: 0 },
@@ -95,7 +95,7 @@ function harness({ saved, deferredPlay = false, deferredFetch = false, manualTim
     }
   });
   vm.runInContext(source, scope);
-  const audio = scope.window.createGameAudio({ onChange: state => states.push(state) });
+  const audio = scope.window.createGameAudio({ storageKey: 'ruhua-audio-v1', onChange: state => states.push(state) });
   return {
     audio, players, contexts, requests, fetches, states, timers,
     mountUI({ effects = {} } = {}) {

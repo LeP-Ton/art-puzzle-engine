@@ -1,10 +1,15 @@
-name: 部署汴京寻物
+name: 部署 Art Puzzle Engine
 
 on:
   push:
     branches: [main]
     paths:
-      - 'dist/**'
+      - 'apps/**'
+      - 'packages/**'
+      - 'package.json'
+      - 'tests/**'
+      - 'scripts/build-pages.mjs'
+      - 'scripts/check-audio-assets.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -17,7 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: 发布画卷
+    name: 发布画廊与画卷
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -32,14 +37,8 @@ jobs:
 
       - name: 检查页面与脚本
         run: |
-          test -s dist/index.html
-          test -s dist/assets/qingming-original.jpg
-          node --check dist/app.js
-          node --check dist/audio.js
-          node --check dist/audio-ui.js
-          node --check dist/audio-catalog.js
-          node --test tests/audio.test.mjs
-          node scripts/check-audio-assets.mjs
+          find apps packages scripts -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+          npm test
 
       - name: 获取已验收的预览版本
         uses: actions/checkout@v6
@@ -48,17 +47,8 @@ jobs:
           path: pages-preview-source
           persist-credentials: false
 
-      - name: 组装正式版与预览页
-        run: |
-          test -s pages-preview-source/dist/index.html
-          test -s pages-preview-source/dist/assets/qingming-original.jpg
-          test ! -e dist/preview
-          site="$RUNNER_TEMP/pages-site"
-          mkdir -p "$site/preview"
-          cp -a dist/. "$site/"
-          cp -a pages-preview-source/dist/. "$site/preview/"
-          diff -qr --exclude=preview dist "$site"
-          diff -qr pages-preview-source/dist "$site/preview"
+      - name: 组装画廊、画卷子目录与预览页
+        run: node scripts/build-pages.mjs "$RUNNER_TEMP/pages-site" pages-preview-source/dist
 
       - name: 配置 Pages
         uses: actions/configure-pages@v5

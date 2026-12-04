@@ -11,7 +11,7 @@ const option = (name, fallback) => {
 };
 const ffmpeg = option('--ffmpeg', 'ffmpeg');
 const masters = resolve(option('--masters', '../../outputs/music-masters'));
-const output = resolve(option('--output', 'dist/assets/audio/music'));
+const output = resolve(option('--output', 'apps/qingming-vol-1/public/assets/audio/music'));
 const reportPath = resolve(option('--report', '../../outputs/music-encoding-report.json'));
 const scoreDirectory = resolve('scripts/scores');
 mkdirSync(output, { recursive: true });

@@ -3,7 +3,7 @@
   const catalog = window.RUHUA_AUDIO_CATALOG || { tracks: [], effects: {} };
   let renderedTracks = '';
   let previewing = false;
-  const engine = window.createGameAudio({ onChange: render });
+  const engine = window.createGameAudio({ storageKey: 'ruhua-audio-v1', onChange: render });
   window.ruhuaAudio = engine;
 
   function render(state) {

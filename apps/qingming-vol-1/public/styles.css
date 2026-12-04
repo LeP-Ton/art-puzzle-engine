@@ -175,6 +175,16 @@ svg {
   align-items:center
 }
 
+.gallery-link {
+  color:var(--red);
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.gallery-link:hover {
+  text-decoration:underline;
+}
+
 .sound-btn {
   display:flex;
   align-items:center;
